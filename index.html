@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rin-garden.log — สวนของริน & ถาดเพาะพริก</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- กรอบหน้าต่างหลักสไตล์ Retro Card -->
+    <main class="window-frame">
+      <!-- แถบด้านบนของหน้าต่าง -->
+      <header class="window-topbar">
+        <div class="window-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <div class="window-title">rin-garden.log</div>
+        <div class="window-badge">🌶️ nursery</div>
+      </header>
+
+      <!-- แถบป้ายชื่อและสถานะวันนี้ -->
+      <section class="banner-box">
+        <div class="banner-text">
+          <p class="eyebrow">BAN PONG • FARM & SEEDLING LOG</p>
+          <h1>สวนของริน &amp; ถาดเพาะพริก</h1>
+          <p id="todaySummary" class="banner-sub">กำลังโหลดสถานะวันนี้...</p>
+        </div>
+        <div class="sticker-pill">🌱 เตรียมเพาะ</div>
+      </section>
+
+      <!-- แท็บสลับหน้า -->
+      <nav class="tab-bar" aria-label="สลับหน้าสวน">
+        <button class="tab-btn active" data-tab="nursery">🌶️ ถาดเพาะพริก</button>
+        <button class="tab-btn" data-tab="farm">🌿 แปลงใหญ่</button>
+        <button class="tab-btn" data-tab="backup">💾 สำรองข้อมูล</button>
+      </nav>
+
+      <!-- แท็บที่ 1: ถาดเพาะพริก -->
+      <section id="tab-nursery" class="tab-panel active">
+        <!-- การ์ดสร้างล็อตใหม่ -->
+        <div class="dash-card dashed-inner">
+          <div class="card-head">
+            <h2>✨ สร้างล็อตเพาะพริกใหม่</h2>
+            <span class="mini-tag">พร้อมเมื่อไหร่ค่อยกดเริ่มนับวัน</span>
+          </div>
+
+          <form id="createBatchForm" class="form-grid">
+            <label class="field">
+              <span>ชื่อล็อต / หมายเหตุสั้นๆ</span>
+              <input
+                type="text"
+                id="batchName"
+                placeholder="เช่น ล็อตพริกเม็ดกลาง ถาดที่ 1"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>พันธุ์พริก (แก้ทีหลังได้)</span>
+              <input
+                type="text"
+                id="batchVariety"
+                value="พริก (ยังไม่ระบุพันธุ์)"
+                placeholder="เช่น พริกจินดา / พริกขี้หนูเม็ดใหญ่"
+              />
+            </label>
+
+            <label class="field">
+              <span>จำนวนเมล็ดที่หยอด (เมล็ด/หลุม)</span>
+              <input
+                type="number"
+                id="batchSeeds"
+                min="1"
+                value="50"
+                required
+              />
+            </label>
+
+            <button type="submit" class="btn-primary">
+              + เพิ่มล็อตเพาะลงถาด
+            </button>
+          </form>
+        </div>
+
+        <!-- ตัวช่วยดูปุ๋ย & ชั่วโมงตากแดด -->
+        <div class="dash-card care-guide-card">
+          <div class="card-head">
+            <h2>☀️ คู่มือปุ๋ย &amp; ชั่วโมงตากแดดวันนี้</h2>
+          </div>
+
+          <div class="sun-selector">
+            <span class="sun-label">สภาพแดดของวันนี้:</span>
+            <div class="sun-pills" id="sunConditionGroup">
+              <button type="button" class="sun-pill active" data-sun="strong">☀️ แดดจัด</button>
+              <button type="button" class="sun-pill" data-sun="mild">⛅ แดดรำไร</button>
+              <button type="button" class="sun-pill" data-sun="cloudy">🌧️ ครึ้ม/ฝน</button>
+            </div>
+          </div>
+
+          <div id="careAdviceBox" class="advice-box">
+            <!-- เติมคำแนะนำอัตโนมัติจาก script.js -->
+          </div>
+        </div>
+
+        <!-- รายการล็อตเพาะพริกทั้งหมด -->
+        <div id="batchList" class="batch-list"></div>
+      </section>
+
+      <!-- แท็บที่ 2: แปลงใหญ่ในสวน -->
+      <section id="tab-farm" class="tab-panel">
+        <div class="dash-card dashed-inner">
+          <div class="card-head">
+            <h2>🌿 แปลงใหญ่ในสวนของยายกับตา</h2>
+            <span class="mini-tag">บันทึกดูแลรอบใหญ่</span>
+          </div>
+          <p class="helper-text">
+            กดปุ่มรดน้ำหรือใส่ปุ๋ยเมื่อดูแลแปลงเสร็จ แล้วพิมพ์โน้ตสั้นๆ เตือนความจำได้เลยค่ะ
+          </p>
+          <div id="mainCropsGrid" class="crops-grid"></div>
+        </div>
+      </section>
+
+      <!-- แท็บที่ 3: สำรองข้อมูล -->
+      <section id="tab-backup" class="tab-panel">
+        <div class="dash-card dashed-inner">
+          <div class="card-head">
+            <h2>💾 สำรองข้อมูล (JSON)</h2>
+            <span class="mini-tag">localStorage</span>
+          </div>
+          <p class="helper-text">
+            ข้อมูลจะถูกเก็บไว้ในเบราว์เซอร์ของเครื่องนี้ให้อัตโนมัติ แนะนำให้กด Export เก็บไฟล์ไว้เป็นระยะเผื่อเปลี่ยนเครื่องหรือล้างแคชค่ะ
+          </p>
+
+          <div class="backup-actions">
+            <button type="button" id="exportBtn" class="btn-secondary">
+              ⬇️ ดาวน์โหลดไฟล์สำรอง (.json)
+            </button>
+            <label class="btn-outline file-label">
+              ⬆️ นำเข้าไฟล์สำรอง (.json)
+              <input type="file" id="importFile" accept=".json,application/json" hidden />
+            </label>
+          </div>
+          <p id="backupStatus" class="status-note"></p>
+        </div>
+      </section>
+
+      <!-- แถบล่างสไตล์หน้าต่างเก่า -->
+      <footer class="window-footer">
+        <span>( made for rin's garden • github pages ready )</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
